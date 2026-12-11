@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortSmart — Which bin does it go in?</title>
+<meta name="description" content="SortSmart is an offline waste-sorting assistant: search 69 household items, learn the right bin, play the Sort Challenge, and track CO2e diverted from landfill.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231a7f4b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E%E2%99%BB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">♻</span><span>Sort<strong>Smart</strong></span></div>
+    <h1>Which bin does it go in?</h1>
+    <p class="tagline">Search 69 everyday items. Get the right bin, the prep tip, and the climate payoff — in seconds, fully offline.</p>
+    <nav class="tabs" aria-label="Main views">
+      <button type="button" class="tab is-active" data-view="search" aria-pressed="true">🔍 Sort it</button>
+      <button type="button" class="tab" data-view="quiz" aria-pressed="false">🏆 Sort Challenge</button>
+      <button type="button" class="tab" data-view="impact" aria-pressed="false">🌍 My impact</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- SEARCH VIEW -->
+  <section id="view-search" class="view" aria-label="Search items">
+    <label class="searchbox">
+      <span class="sr-only">Search for an item</span>
+      <span aria-hidden="true">🔍</span>
+      <input id="search" type="search" placeholder="Try “pizza box”, “battery”, “botle”…" autocomplete="off" aria-label="Search for an item">
+    </label>
+    <div id="filters" class="filters" role="group" aria-label="Filter by bin"></div>
+    <p id="result-count" class="muted" role="status" aria-live="polite"></p>
+    <div class="layout">
+      <ul id="results" class="grid" aria-label="Matching items"></ul>
+      <article id="detail" class="detail" aria-label="Item detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view" hidden aria-label="Sort Challenge quiz">
+    <div class="card">
+      <div class="quiz-head">
+        <h2>🏆 Sort Challenge</h2>
+        <div class="quiz-stats" aria-live="polite">
+          <span id="quiz-progress">Round –/10</span>
+          <span id="quiz-score">Score 0</span>
+          <span id="quiz-streak">🔥 Streak 0</span>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="quiz-bar"></div></div>
+      <div id="quiz-body"></div>
+    </div>
+  </section>
+
+  <!-- IMPACT VIEW -->
+  <section id="view-impact" class="view" hidden aria-label="My impact">
+    <div class="impact-grid">
+      <div class="card center">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Weekly goal progress ring">
+          <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg"></circle>
+          <text x="60" y="58" text-anchor="middle" class="ring-pct" id="ring-pct">0%</text>
+          <text x="60" y="76" text-anchor="middle" class="ring-sub">weekly goal</text>
+        </svg>
+        <p id="goal-text" class="muted"></p>
+        <label>Weekly goal (items)
+          <input id="goal-input" type="number" min="1" max="500" step="1" aria-label="Weekly goal in items">
+        </label>
+      </div>
+      <div class="card">
+        <h2>🌍 Your diversion so far</h2>
+        <div class="big-stats">
+          <div><strong id="impact-count">0</strong><span>items sorted correctly</span></div>
+          <div><strong id="impact-co2e">0 g CO₂e</strong><span>estimated CO₂e diverted*</span></div>
+          <div><strong id="impact-week">0</strong><span>sorted this week</span></div>
+        </div>
+        <p class="muted">Log items from the detail card (“I sorted this ✓”) or answer quiz rounds correctly. Progress is saved on this device only (localStorage) — no account, no tracking.</p>
+        <button type="button" id="impact-reset" class="btn ghost">Reset my impact</button>
+      </div>
+    </div>
+    <p class="muted small">* CO₂e figures are order-of-magnitude educational estimates per item vs. landfill, not a certified lifecycle analysis. Local rules vary — when in doubt, check your council / city guidance, especially for hazardous and e-waste.</p>
+  </section>
+</main>
+
+<footer class="wrap muted small">
+  <p>SortSmart · Built for Arbiter Hacks V1 — Theme Track: Rethinking Waste · Works offline, zero dependencies, no tracking.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
